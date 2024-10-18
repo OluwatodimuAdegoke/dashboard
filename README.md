@@ -4,7 +4,7 @@ Submitted by: Oluwatodimu Adegoke
 
 This web app: A web application that shows different types of breweries
 
-Time spent: 3 hours spent in total
+Time spent: 4 hours spent in total
 
 ## Required Features
 
