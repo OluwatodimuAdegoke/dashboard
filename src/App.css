@@ -40,3 +40,16 @@
 .read-the-docs {
   color: #888;
 }
+
+nav {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+}
+
+.home-link {
+  border: 1px solid white;
+  border-radius: 4px;
+  background: #1d1f1d;
+  width: 75px;
+}

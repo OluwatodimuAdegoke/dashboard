@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
+import BreweryChart from "./components/BreweryChart";
 
 function App() {
   const types = [
@@ -36,6 +37,7 @@ function App() {
   const [totalCountry, setTotalCountry] = useState(0);
   const [totalState, setTotalState] = useState(0);
   const [totalCity, setTotalCity] = useState(0);
+  const [stateData, setStateData] = useState([]);
 
   const updateDashboard = () => {
     const total = breweries.length;
@@ -73,6 +75,13 @@ function App() {
         cityObj[brewery.city] = 1;
       }
     });
+
+    const stateDataArray = Object.entries(stateObj).map(([state, count]) => ({
+      state: state,
+      value: count,
+    }));
+    setStateData(stateDataArray);
+
     setTotalType(typeObj);
     setTotalCountry(Object.keys(countryObj).length);
     setTotalState(Object.keys(stateObj).length);
@@ -145,6 +154,9 @@ function App() {
           <div className="p-2 bg-gray-500 rounded-md">
             <h2 className="text-xl font-bold">Cities: {totalCity}</h2>
           </div>
+        </div>
+        <div className="pt-2">
+          <BreweryChart data={stateData} />
         </div>
       </div>
       <div className="flex flex-col gap-2">
@@ -224,7 +236,9 @@ function App() {
                 <tr
                   key={brewery.id}
                   className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 cursor-pointer hover:bg-gray-600"
-                  onClick={() => window.open(brewery.website_url, "_blank")}
+                  onClick={() =>
+                    window.open(`/brewery/${brewery.id}`, "_blank")
+                  }
                 >
                   <th
                     scope="row"
